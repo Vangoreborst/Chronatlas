@@ -1,0 +1,483 @@
+CHRONATLAS – Kuva-aineistojen lähteet (sisältää juonipaljastuksia)
+
+Kuvat on pienennetty tai rajattu peliin. Alkuperäisten aineistojen
+käyttöehdot ja lisenssit löytyvät lähdesivuilta; mahdollinen
+CC BY-SA koskee asianomaista kuvaa ja sen muokattua versiota.
+
+Karttapohjat: Natural Earth (public domain) https://www.naturalearthdata.com/
+Kuun pintakartta: NASA SVS https://svs.gsfc.nasa.gov/
+Kohdekuvitukset, artefaktit ja pelin käyttöliittymä: Chronatlas-projektin omat kuvitukset.
+
+assets/archive-a.jpg
+NASA / Neil Armstrong, AS11-40-5903
+https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5903&mission=AS11&roll=40
+
+assets/archive-b.jpg
+Benjamin Smith Lyman / Smithsonian, 1870-luku, public domain
+https://commons.wikimedia.org/wiki/File:Kyoto_View_from_Kiyomizudera_1870s.jpg
+
+assets/archive-c.jpg
+Olav Bjaaland, 17.12.1911, public domain
+https://commons.wikimedia.org/wiki/File:Amundsen_Expedition_at_South_Pole.jpg
+
+assets/archive-d.jpg
+U.S. Navy, noin 1958–1959, public domain
+https://commons.wikimedia.org/wiki/File:Bathyscaphe_Trieste.jpg
+
+assets/archive-e.jpg
+Tuntematon kuvaaja, 1865 / Antti Leppänen, CC0
+https://commons.wikimedia.org/wiki/File:A1_locomotive_in_H%C3%A4meenlinna.jpg
+
+assets/archive-f.jpg
+Sinoulpgc / Wikimedia Commons, CC0
+https://commons.wikimedia.org/wiki/File:Pergamon_museum_Ishtar_Gate.jpg
+
+assets/archive-g.jpg
+NASA / Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Fernandina_isabela.jpg
+
+assets/bonus07-f07a.webp
+Logg Tandy · Creative Commons Attribution 4.0
+https://commons.wikimedia.org/wiki/File:Antikythera_Fragment_A_%28Front%29.webp
+
+assets/bonus07-f07c.jpg
+Brendan Foley ( Ishkabibble at en.wikipedia ) · Creative Commons Attribution-Share Alike 3.0
+https://commons.wikimedia.org/wiki/File:Antikythera_statue_front.jpg
+
+assets/bonus07-f07d.jpg
+Unknown author Unknown author · Creative Commons Attribution-Share Alike 3.0
+https://commons.wikimedia.org/wiki/File:Antikythera_philosopher.JPG
+
+assets/bonus07-f07e.jpg
+Jimmyoneill at English Wikipedia · Creative Commons Attribution-Share Alike 3.0
+https://commons.wikimedia.org/wiki/File:Antikythera.JPG
+
+assets/bonus07-f07f.jpg
+Thomas Wolf , www.foto-tw.de · Creative Commons Attribution-Share Alike 3.0
+https://commons.wikimedia.org/wiki/File:Arch%C3%A4ologisches_Nationalmuseum_Athen.jpg
+
+assets/bonus07-f07g.jpg
+Jacopo Koushan ( User:Jacopo188 ) Photograph by Masoud Safarniya ( User:M.safarniya ) · Creative Commons Attribution-Share Alike 3.0
+https://commons.wikimedia.org/wiki/File:Iranian_Astrolabe_14.jpg
+
+assets/bonus07-f07h.jpg
+University of Basel · Public domain
+https://commons.wikimedia.org/wiki/File:Ancient-egyptian-sundial.jpg
+
+assets/bonus07-f07i.jpg
+physical object: Jost Bürgi, Antonius Eisenhoit Photograph: Chris Bainbridge · Public domain / Public domain
+https://commons.wikimedia.org/wiki/File:Armillary_sphere_with_astronomical_clock.jpg
+
+assets/bonus07-f07j.jpg
+Xuan Che · Creative Commons Attribution 2.0
+https://commons.wikimedia.org/wiki/File:MaskOfAgamemnon.jpg
+
+assets/bonus07-f07k.jpg
+Artistsmarket at English Wikipedia · Public domain
+https://commons.wikimedia.org/wiki/File:DerekdeSollaPrice.jpg
+
+assets/enceladus05.jpg
+NASA/JPL/Space Science Institute
+https://science.nasa.gov/photojournal/enceladus-jets/
+
+assets/history09-fin.jpg
+Venäjän keisarikunnan atlas 1860 · public domain, Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Карта_Великого_княжества_Финляндского.jpg
+
+assets/history09-gal.jpg
+UK Hydrographic Office, 1841 · public domain, Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_1375_Galapagos_Islands,_Published_1841.jpg
+
+assets/history09-japan.jpg
+Ishikawa Ryūsen, 1686 · UBC Library, Rare Books and Special Collections; ei tunnettuja tekijänoikeusrajoituksia
+https://commons.wikimedia.org/wiki/File:Outline_map_of_our_country_(14329113262).jpg
+
+assets/mars-panorama05.jpg
+NASA/JPL-Caltech/ASU/MSSS
+https://www.nasa.gov/image-article/perseverances-mastcam-z-first-high-resolution-panorama/
+
+assets/mars-selfie05.jpg
+NASA/JPL-Caltech/MSSS
+https://science.nasa.gov/photojournal/perseverances-selfie-with-ingenuity/
+
+assets/phobos05.jpg
+NASA/JPL-Caltech/University of Arizona
+https://science.nasa.gov/photojournal/phobos-from-6800-kilometers/
+
+assets/photo06-adelie.jpg
+Godot13 · CC BY-SA 4.0 Attribution
+https://commons.wikimedia.org/wiki/File:Hope_Bay-2016-Trinity_Peninsula%E2%80%93Ad%C3%A9lie_penguin_(Pygoscelis_adeliae)_04.jpg
+
+assets/photo06-ajanta.jpg
+No machine-readable author provided. Soman assumed (based on copyright claims). · GFDL CC BY-SA 3.0 CC BY 2.5
+https://commons.wikimedia.org/wiki/File:Ajanta_(63).jpg
+
+assets/photo06-apollo11.jpg
+Neil A. Armstrong · Public domain
+https://commons.wikimedia.org/wiki/File:A_Man_on_the_Moon,_AS11-40-5903_(cropped).jpg
+
+assets/photo06-atlasmoon.jpg
+NASA/JPL-Caltech/Space Science Institute · Public domain
+https://commons.wikimedia.org/wiki/File:Atlas_color_PIA21449.png
+
+assets/photo06-capelinhos.jpg
+The Cosmonaut · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Vulc%C3%A3o_dos_Capelinhos_2023-03-04-3.jpg
+
+assets/photo06-cassini.jpg
+NASA/JPL · Public domain
+https://commons.wikimedia.org/wiki/File:Cassini_Saturn_Orbit_Insertion.jpg
+
+assets/photo06-catacombs.jpg
+Bilal Detailz · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:...Catacombsa.jpg
+
+assets/photo06-chinstrap.jpg
+Godot13 · CC BY-SA 4.0 Attribution
+https://commons.wikimedia.org/wiki/File:South_Shetland-2016-Deception_Island%E2%80%93Chinstrap_penguin_(Pygoscelis_antarctica)_04.jpg
+
+assets/photo06-cityhall.jpg
+Cope Baronet · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Helsingin_kaupungintalo_(90961).jpg
+
+assets/photo06-clown.jpg
+Ritiks · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Clown_fish_in_the_Andaman_Coral_Reef.jpg
+
+assets/photo06-copernicus.jpg
+NASA (image by Lunar Reconnaissance Orbiter ) · Public domain
+https://commons.wikimedia.org/wiki/File:Copernicus_(LRO)_2.png
+
+assets/photo06-cormorant.jpg
+putneymark · CC BY-SA 2.0
+https://commons.wikimedia.org/wiki/File:Flightless_cormorant_(Phalacrocorax_harrisi)_-Isabela.jpg
+
+assets/photo06-curiosity.jpg
+NASA · Public domain
+https://commons.wikimedia.org/wiki/File:Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg
+
+assets/photo06-deimos.jpg
+NASA/JPL/University of Arizona · Public domain
+https://commons.wikimedia.org/wiki/File:NASA-Deimos-MarsMoon-20090221.jpg
+
+assets/photo06-dione.jpg
+NASA · Public domain
+https://commons.wikimedia.org/wiki/File:Dione_in_natural_light.jpg
+
+assets/photo06-earthrise.jpg
+NASA/Bill Anders · Public domain
+https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg
+
+assets/photo06-edfu.jpg
+Patrick.reb · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Temple_Edfou_Egypte.jpg
+
+assets/photo06-eldfell.jpg
+Diego Delso (delso.photo) · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Eldfell,_Heimaey,_Islas_Vestman,_Su%C3%B0urland,_Islandia,_2014-08-17,_DD_067.jpg
+
+assets/photo06-elysium.jpg
+NASA / JPL-Caltech / Arizona State University · Public domain
+https://commons.wikimedia.org/wiki/File:Elysium_Mons_THEMIS.jpg
+
+assets/photo06-emperor.jpg
+Ian Duffy from UK · CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg
+
+assets/photo06-enceladusface.jpg
+NASA/JPL-Caltech/Space Science Institute · Public domain
+https://commons.wikimedia.org/wiki/File:PIA17202_-_Approaching_Enceladus.jpg
+
+assets/photo06-erebus.jpg
+Richard Waitt, U.S. Geological Survey · Public domain
+https://commons.wikimedia.org/wiki/File:Mt_erebus.jpg
+
+assets/photo06-fangtooth.jpg
+Citron / Wikimedia Commons · GFDL CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Anoplogaster_cornuta_2012.jpg
+
+assets/photo06-fram.jpg
+Tuntematon valokuvaaja / arkistokuva · Public domain Public domain PD-1923
+https://commons.wikimedia.org/wiki/File:Amundsen-Fram.jpg
+
+assets/photo06-galpeng.jpg
+Ingvild Riska · CC BY 4.0
+https://commons.wikimedia.org/wiki/File:Spheniscus_mendiculus_450655596.jpg
+
+assets/photo06-greeniguana.jpg
+Hans Hillewaert · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Iguana_iguana_(male_resting).jpg
+
+assets/photo06-hebes.jpg
+NASA, modified by Chmee2 · Public domain
+https://commons.wikimedia.org/wiki/File:Hebes_Chasma_based_on_day_THEMIS.png
+
+assets/photo06-hegra2.jpg
+Richard.hargas · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Qasr_al_Farid.JPG
+
+assets/photo06-heimaey.jpg
+Wikimedia Commons (tekijätieto tiedostosivulla) · CC BY-SA 2.0
+https://commons.wikimedia.org/wiki/File:Aerial_view_of_Heimaey,_2009-02-01.jpg
+
+assets/photo06-hekla.jpg
+Hansueli Krapf · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:2006-05-21-153901_Iceland_St%C3%B3rin%C3%BApur.jpg
+
+assets/photo06-helcat.jpg
+Manster323 · CC0
+https://commons.wikimedia.org/wiki/File:Kirkko3.png
+
+assets/photo06-helstation.jpg
+SebastianJFromTheBurg · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:HelsinkiStationEntranceAndClockTower.jpg
+
+assets/photo06-hexagon.jpg
+Kevin Gill from Los Angeles, CA, United States · CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Saturn_-_July_24_2013_(48594309686).jpg
+
+assets/photo06-himeji.jpg
+Nikos Kitsakis · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg
+
+assets/photo06-huygens.jpg
+David Monniaux · GFDL CC BY-SA 3.0 CC BY-SA 2.0 CC BY-SA 2.0 fr
+https://commons.wikimedia.org/wiki/File:Huygens_probe_model.jpg
+
+assets/photo06-hyperion.jpg
+NASA / JPL / SSI / Gordan Ugarkovic · Public domain
+https://commons.wikimedia.org/wiki/File:Hyperion_true.jpg
+
+assets/photo06-iapetus.jpg
+NASA / JPL / SSI; Wikimedia Commonsin värikooste · public domain
+https://commons.wikimedia.org/wiki/File:Iapetus_as_seen_by_Cassini_True_Color.png
+
+assets/photo06-iguana.jpg
+RAF-YYC from Calgary, Canada · CC BY-SA 2.0
+https://commons.wikimedia.org/wiki/File:Amblyrhynchus_cristatus_(3838137696).jpg
+
+assets/photo06-inuyama.jpg
+ThorstenS · GFDL CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Castle_in_Inuyama.JPG
+
+assets/photo06-isopod.jpg
+Tiouraren (Y.-C. Tsai) · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Bathynomus_kensleyi_and_Bathynomus_doederleinii_NMMBA.jpg
+
+assets/photo06-jezero.jpg
+NASA/JPL-Caltech · Public domain
+https://commons.wikimedia.org/wiki/File:Perseverance%27s_First_Full-Color_Look_at_Mars.png
+
+assets/photo06-komombo.jpg
+Olaf Tausch · GFDL CC BY 3.0
+https://commons.wikimedia.org/wiki/File:Kom_Ombo_Portal_04.jpg
+
+assets/photo06-krakatau.jpg
+Adhari Arief · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Anak_krakatau_sebelum_tsunami.jpg
+
+assets/photo06-kraken.jpg
+NASA / JPL-Caltech / Agenzia Spaziale Italiana / USGS · Public domain
+https://commons.wikimedia.org/wiki/File:PIA17655_Kraken_Mare_crop_no_labels.jpg
+
+assets/photo06-lamassu2.jpg
+Osama Shukir Muhammed Amin FRCP(Glasg) · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Lamassu_from_the_Throne_Room_(Room_B)_of_the_North-West_Palace_at_Nimrud,_Iraq,_9th_century_BC._The_British_Museum,_London.jpg
+
+assets/photo06-library.jpg
+Wikimedia Commons – tekijätiedot linkin takana · GFDL CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:National_Library_of_Finland.jpg
+
+assets/photo06-lion.jpg
+David Stanley · CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Lion_of_babylon.jpg
+
+assets/photo06-lrv.jpg
+NASA/Dave Scott; cropped by User:Bubba73 · Public domain
+https://commons.wikimedia.org/wiki/File:Apollo15LunarRover.jpg
+
+assets/photo06-luna9.jpg
+Pline · GFDL CC BY-SA 3.0 CC BY-SA 2.5
+https://commons.wikimedia.org/wiki/File:Luna_9_Musee_du_Bourget_P1010505.JPG
+
+assets/photo06-lunarfar.jpg
+NASA · Public domain
+https://commons.wikimedia.org/wiki/File:Far_side_of_the_Moon.png
+
+assets/photo06-lunokhod.jpg
+Petar Milošević · CC BY-SA 3.0 GFDL
+https://commons.wikimedia.org/wiki/File:Soviet_moonrover.JPG
+
+assets/photo06-marius.jpg
+NASA/GSFC/Arizona State University · Public domain
+https://commons.wikimedia.org/wiki/File:Marius_Hills_Pit_-_Lava_Tube_Skylight%3F_(LROC202_-_KaguyaTerrainCamera_039).png
+
+assets/photo06-marsglobal.jpg
+Kevin Gill from Los Angeles, CA, United States · CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png
+
+assets/photo06-matsumoto.jpg
+Lightning toothed whale ( 稲妻ノ歯鯨 ) This photo was taken with Canon EOS 500D · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Matsumoto_Castle_Keep_Tower.jpg
+
+assets/photo06-mimas.jpg
+NASA / JPL / Space Science Institute · Public domain
+https://commons.wikimedia.org/wiki/File:Mimas_Masked.jpg
+
+assets/photo06-monastery.jpg
+Azurfrog · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Al_Deir_Petra.JPG
+
+assets/photo06-moonrock.jpg
+Wknight94 talk · GFDL CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Lunar_Olivine_Basalt_15555_from_Apollo_15_in_National_Museum_of_Natural_History.jpg
+
+assets/photo06-mro.jpg
+NASA/JPL/Corby Waste · Public domain
+https://commons.wikimedia.org/wiki/File:Mars_Reconnaissance_Orbiter,_front_view,_artist%27s_concept_(PIA07245).jpg
+
+assets/photo06-myra2.jpg
+Saffron Blaze · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Myra_Rock_Tombs.jpg
+
+assets/photo06-near2.jpg
+Wikideas1 · CC0
+https://commons.wikimedia.org/wiki/File:Near_side_of_the_moon_4k.png
+
+assets/photo06-nijo.jpg
+Wikimedia Commons – tekijätiedot linkin takana · Public domain Public domain
+https://commons.wikimedia.org/wiki/File:NinomaruPalace.jpg
+
+assets/photo06-nishino2.jpg
+NASA Earth Observatory image by Jesse Allen and Robert Simmon, using Landsat data from the USGS Earth Explorer. Caption by Robert Simmon · Public domain
+https://commons.wikimedia.org/wiki/File:Growth_of_Nishino-shima_Volcanic_Island.jpg
+
+assets/photo06-obelisk.jpg
+Osama Shukir Muhammed Amin FRCP(Glasg) · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:The_Black_Obelisk_of_Shalmaneser_III,_9th_century_BC,_from_Nimrud,_Iraq._The_British_Museum.jpg
+
+assets/photo06-olympus.jpg
+ESA/DLR/FUBerlin/AndreaLuck · CC BY-SA 3.0 igo CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Olympus_Mons_-_ESA_Mars_Express_-_Flickr_-_Andrea_Luck.png
+
+assets/photo06-pan.jpg
+NASA/JPL-Caltech/Space Science Institute · Public domain
+https://commons.wikimedia.org/wiki/File:Pan_color_PIA21449.png
+
+assets/photo06-pathfinder.jpg
+NASA · Public domain
+https://commons.wikimedia.org/wiki/File:Mars_Pathfinder_Lander_preparations.jpg
+
+assets/photo06-petra.jpg
+Susanahajer · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Al_khazneh.jpg
+
+assets/photo06-philae.jpg
+Holger Uwe Schmitt · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:1977_bis_1980_wurde_die_Tempel_auf_der_Insel_Philae_auf_die_h%C3%B6her_gelegene_Insel_Agilka_versetzt._01.jpg
+
+assets/photo06-phoebe.jpg
+NASA/JPL/Space Science Institute · Public domain
+https://commons.wikimedia.org/wiki/File:Phoebe_cassini_full.jpg
+
+assets/photo06-pillar.jpg
+Roland Unger · GFDL CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:AlexSarapeionPompeysPillar.jpg
+
+assets/photo06-polarcap.jpg
+Credit: Philip James (University of Toledo), Steven Lee (University of Colorado), NASA · Public domain
+https://commons.wikimedia.org/wiki/File:Mars_(1995-16-279).jpg
+
+assets/photo06-prometheus.jpg
+NASA / JPL / Space Science Institute · Public domain
+https://commons.wikimedia.org/wiki/File:Prometheus_12-26-09b.jpg
+
+assets/photo06-rhea.jpg
+NASA / JPL / Space Science Institute · Public domain
+https://commons.wikimedia.org/wiki/File:PIA07763_Rhea_full_globe5.jpg
+
+assets/photo06-rings.jpg
+NASA / JPL-Caltech / Space Science Institute · Public domain
+https://commons.wikimedia.org/wiki/File:PIA17172_Saturn_eclipse_mosaic_bright_crop.jpg
+
+assets/photo06-saturnv.jpg
+NASA · Public domain
+https://commons.wikimedia.org/wiki/File:Apollo_11_Launch_-_GPN-2000-000630.jpg
+
+assets/photo06-siq.jpg
+David Bjorgen · GFDL CC BY-SA 3.0 CC BY-SA 2.5
+https://commons.wikimedia.org/wiki/File:Petra_First_Glimpse.jpg
+
+assets/photo06-spirit.jpg
+NASA · Public domain
+https://commons.wikimedia.org/wiki/File:KSC-03PD-0786.jpg
+
+assets/photo06-surtsey.jpg
+Howell Williams, NOAA · Public domain
+https://commons.wikimedia.org/wiki/File:Surtsey_eruption_1963.jpg
+
+assets/photo06-survey3.jpg
+Apollo 12 astronauts · Public domain
+https://commons.wikimedia.org/wiki/File:Surveyor_3_on_Moon.jpg
+
+assets/photo06-tethys.jpg
+NASA / JPL-Caltech / SSI / Gordan Ugarkovic · Public domain
+https://commons.wikimedia.org/wiki/File:Global_view_of_Tethys_from_Cassini.jpg
+
+assets/photo06-titanface.jpg
+NASA/JPL-Caltech/SSI/Kevin M. Gill · CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Titan_in_true_color_by_Kevin_M._Gill.jpg
+
+assets/photo06-tortoise.jpg
+Mfield , Matthew Field, http://www.photography.mattfield.com · GFDL CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Galapagos_giant_tortoise_Geochelone_elephantopus.jpg
+
+assets/photo06-tubeworm.jpg
+Ifremer / Wikimedia Commons · CC BY 4.0
+https://commons.wikimedia.org/wiki/File:Campagne_HOT_-_Vers_g%C3%A9ants_(Riftia_pachyptila)_(Ifremer_00530-64223_-_52381).jpg
+
+assets/photo06-tycho.jpg
+NASA · Public domain
+https://commons.wikimedia.org/wiki/File:Tycho_LRO.png
+
+assets/photo06-ur.jpg
+Tla2006 at English Wikipedia · Public domain Public domain
+https://commons.wikimedia.org/wiki/File:Ziggarat_of_Ur_001.jpg
+
+assets/photo06-valles.jpg
+NASA/USGS · Public domain
+https://commons.wikimedia.org/wiki/File:PlanetMars-VallesMarineris-VikingOrbiter-1980.jpg
+
+assets/photo06-vent.jpg
+P. Rona / OAR/National Undersea Research Program (NURP); NOAA · Public domain
+https://commons.wikimedia.org/wiki/File:Blacksmoker_in_Atlantic_Ocean.jpg
+
+assets/photo06-viking.jpg
+NASA · Public domain
+https://commons.wikimedia.org/wiki/File:Viking_spacecraft.jpg
+
+assets/photo06-viperfish.jpg
+NOAA Ocean Exploration, Voyage to the Ridge 2022 · Public domain
+https://commons.wikimedia.org/wiki/File:NOAA_Ocean_Exploration_Viperfish_Chauliodus_danae.jpg
+
+assets/photo06-wave.jpg
+Katsushika Hokusai · Public domain PDM
+https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg
+
+assets/photo06-yutu.jpg
+Institute of High Energy Physics, Chinese Academy of Sciences · CC BY 4.0
+https://commons.wikimedia.org/wiki/File:Yutu_rover.jpg
+
+assets/saturn05.jpg
+NASA/JPL/Space Science Institute
+https://science.nasa.gov/photojournal/saturn-in-full-view/
+
+assets/titan05.jpg
+ESA/NASA/JPL/University of Arizona
+https://science.nasa.gov/photojournal/mercator-projection-of-huygens-view/
+
+
+VERSIO 1.1
+assets/expansion11.png – Chronatlas-projektin alkuperäiset tekoälykuvitukset, ei dokumentaarisia valokuvia.
+assets/diagram11-*.png – Chronatlas-projektin omat kaaviot; tietolähteet tehtäväpalautteissa.
+assets/map11-*.png – Natural Earth 1:10m, public domain.
