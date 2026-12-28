@@ -2,8 +2,8 @@
 
 Suomenkielinen aikamatkaseikkailu: historiaa, maantiedettä, tiedettä ja kulttuuria.
 
-**Versio 1.1.0.** Peli toimii selaimessa ja asennettavana PWA-sovelluksena.
-Pelitallennus jää omalle laitteelle. Versiossa 1.1 mukana 5 uutta kohdetta, 150 uutta tehtävää sekä yksiselitteisempi ajan tunnistuspalaute. Ei mainoksia tai sovelluksen sisäisiä ostoja.
+**Versio 1.2.0.** Peli toimii selaimessa ja asennettavana PWA-sovelluksena.
+Pelitallennus jää omalle laitteelle. Versiossa 1.2 on neljä uutta avaruuskohdetta, uudet aurinkokunnan avaamisehdot, tieteelliset kuva- ja kaaviotehtävät ja luotainpulma. Vanhat tallennukset säilyvät samassa selaimessa. Ei mainoksia tai sovelluksen sisäisiä ostoja.
 
 ## GitHub Pages
 

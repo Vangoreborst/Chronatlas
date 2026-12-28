@@ -10,6 +10,10 @@ const ATLAS_CATEGORIES09={
  secret:["Salaiset kohteet","#f58d9a"]
 };
 const ATLAS_BODIES09={
+ mercury:{name:"Merkurius",artIndex12:0,credit:"Chronatlas – kuvitus",map:false},
+ venus:{name:"Venus",artIndex12:1,credit:"Chronatlas – kuvitus",map:false},
+ jupiter:{name:"Jupiter",artIndex12:2,credit:"Chronatlas – kuvitus",map:false},
+ uranus:{name:"Uranus",artIndex12:3,credit:"Chronatlas – kuvitus",map:false},
  neptune:{name:"Neptunus",artIndex11:4,credit:"Chronatlas – kuvitus",map:false},
  moon:{name:"Kuu",img:"assets/moon-map.jpg",credit:"NASA SVS",map:true},
  mars:{name:"Mars",img:"assets/photo06-marsglobal.jpg",credit:"Kevin M. Gill · CC BY 2.0",map:false},
@@ -46,6 +50,7 @@ atlas=function(){
    let info=ATLAS_BODIES09[atlasBody09]||{name:atlasBody09,map:false},dest=space.filter(p=>planet09(p)===atlasBody09);
    h+='<section class="panel section stack space09"><h2>Avaruusarkisto</h2><div class="space-bodies09">'+bodies.map(id=>{let b=ATLAS_BODIES09[id]||{name:id};return '<button class="space-body09 '+(id===atlasBody09?"active09":"")+'" data-a="atlas09-body:'+esc(id)+'" aria-pressed="'+(id===atlasBody09)+'">'+(b.img?'<img src="'+esc(b.img)+'" alt="">':"✦")+'<strong>'+esc(b.name)+'</strong><small>'+space.filter(p=>planet09(p)===id).length+' kohdetta</small></button>'}).join("")+'</div><h3>'+esc(info.name)+'</h3>';
    if(info.map){globePlanet="moon";h+=globe09()+'<small>Kuun pintakartta · NASA SVS.</small>'}
+   else if(Number.isInteger(info.artIndex12))h+=art12(info)+"<small>Chronatlas – planeetan kuvitus, ei navigoitava pintakartta.</small>";
    else if(Number.isInteger(info.artIndex11))h+='<div class="neptune11" role="img" aria-label="Planeetan kuvitus"></div><small>Chronatlas – kuvitus, ei navigoitava pintakartta.</small>';
    else if(info.img)h+='<div class="planet-hero09"><img src="'+esc(info.img)+'" alt="'+esc(info.name)+'"></div><small>'+esc(info.credit)+' · tutkimuskuva, ei navigoitava pintakartta.</small>';
    h+='<div class="mission-list">'+dest.map(p=>'<div class="space-mission09">'+placeRow09(p)+btn("Avaa tutkimus","dest:"+p.id,"secondary smallbtn",!!S.active&&S.active.id!==p.id)+'</div>').join("")+'</div></section>'+medals09(space);

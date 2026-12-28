@@ -1,5 +1,5 @@
 CHRONATLAS – KADONNUT TIETO
-GitHub Pages / PWA – versio 1.1.0
+GitHub Pages / PWA – versio 1.2.0
 
 KÄYNNISTÄMINEN
 GitHub Pages: pura paketti repositorion juureen, niin että index.html,
@@ -11,6 +11,15 @@ Offline-käyttö toimii, kun kaikki tiedostot on välimuistitettu.
 HTML-testiversioiden tallennus ei siirry automaattisesti eri osoitteeseen;
 aloita uutena pelinä tai kokeile asetusten varmuuskopion tuontia.
 Älä lue sisältötiedostoja, jos haluat säilyttää yllätykset.
+
+UUTTA VERSIOSSA 1.2
+- Neljä uutta avaruuskohdetta, 112 uutta tehtävää (14+14 per kohde).
+- Aurinkokunta aukeaa viiden vähintään 600 pisteen tuloksella tai
+  4 000 yhteispisteellä vähintään viidestä valmistuneesta eri kohteesta.
+  Paras tulos per kohde huomioidaan kerran. Kerran avattu moduuli säilyy.
+- Uudet havainnollistavat tieteelliset kaaviot ja suurennusnappi.
+- Alkuperäinen Chronatlas-luotainpulma, 200 p.
+- Tallennusavain ja aiempien kohteiden tunnukset ennallaan.
 
 UUTTA VERSIOSSA 1.1
 - Viisi uutta tutkimuskohdetta eri tutkimusmoduuleihin; jokaisessa

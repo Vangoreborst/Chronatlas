@@ -6,9 +6,10 @@ function art05Photo(p,kind,extra=""){
  let path=p.art05?.[kind]||p.art05?.room;
  return '<div class="art05-photo '+extra+'"><img src="'+esc(path)+'" alt="Tutkimusympäristö, lähde matkaraportissa"></div>';
 }
+function art12(p,extra=""){return '<div class="art05-photo art12 '+extra+'" aria-label="Kohteen kuvitus"><div class="art12-cell" style="--art12-x:'+(p.artIndex12*100/3)+'%"></div></div>'}
 function art11(p,extra=""){return '<div class="art05-photo art11 '+extra+'" aria-label="Kohteen kuvitus"><div class="art11-cell" style="--art11-x:'+(p.artIndex11*25)+'%"></div></div>'}
-art03=function(p,look="room",extra=""){return Number.isInteger(p.artIndex11)?art11(p,extra):p.art05?art05Photo(p,look,extra):V4.art03(p,look,extra)};
-mapClue03=function(p,h){return Number.isInteger(p.artIndex11)?art11(p):p.art05?art05Photo(p,p.planet==="saturn"&&h===0?"room":"place"):V4.mapClue03(p,h)};
+art03=function(p,look="room",extra=""){return Number.isInteger(p.artIndex12)?art12(p,extra):Number.isInteger(p.artIndex11)?art11(p,extra):p.art05?art05Photo(p,look,extra):V4.art03(p,look,extra)};
+mapClue03=function(p,h){return Number.isInteger(p.artIndex12)?art12(p,h===0?"clue12-close":""):Number.isInteger(p.artIndex11)?art11(p):p.art05?art05Photo(p,p.planet==="saturn"&&h===0?"room":"place"):V4.mapClue03(p,h)};
 function ensureCoord05(a){
  ensureUnlock03(a);ensureYear04(a);
  if(!["place","time"].includes(a.track05)){a.track05=a.foundPlace===null?"place":"time";save()}
@@ -42,7 +43,7 @@ unlock=function(){
  if(k==="time"&&!ti){
   block=block.replace("Osuma oikeaan vuoteen tai kohteen hyväksyttyyn aikaikkunaan riittää. Vuotta 0 ei käytetä.","Tapahtumavuosi pisteytetään tarkkuuden mukaan. Ajanjaksoon osuminen antaa täydet jäljellä olevat pisteet. Myös lähelle ajanjaksoa osuvasta arviosta saa pisteitä. Vuotta 0 ei käytetä.");
   if(a.yearOffer06)block='<section class="coord-card03 stack"><h3>Vuosiarvaus lähellä!</h3><div class="feedback good"><strong>'+a.yearOffer06.score+' / 100 p</strong><p>'+esc(a.yearOffer06.message)+'</p></div>'+btn("Hyväksy "+a.yearOffer06.score+" p","u05-acceptyear","full")+btn(a.hintTime>=2?"Paljasta oikea vuosi (0 p)":"Arvaa uudelleen · −20 p maksimista","u05-retryyear","secondary full")+'<small>Uusi arvaus korvaa tämän tarjouksen. Tarkka vuosiluku paljastuu vasta, kun hyväksyt tuloksen tai vihjeet loppuvat.</small></section>';
- }if(Number.isInteger(p.artIndex11))block=block.replace("Nimetön nykykartta","Kohteen kuvitus (ei arkistokuva)").replace("Aikakauden kuvitus, ei arkistokuva","Kohteen kuvitus (ei arkistokuva)");if(p.art05)block=block.replace("Nimetön nykykartta","Aito tutkimuskuva").replace("Aikakauden kuvitus, ei arkistokuva","Aito tutkimuskuva");
+ }if(Number.isInteger(p.artIndex11)||Number.isInteger(p.artIndex12))block=block.replace("Nimetön nykykartta","Kohteen kuvitus (ei arkistokuva)").replace("Aikakauden kuvitus, ei arkistokuva","Kohteen kuvitus (ei arkistokuva)");if(p.art05)block=block.replace("Nimetön nykykartta","Aito tutkimuskuva").replace("Aikakauden kuvitus, ei arkistokuva","Aito tutkimuskuva");
  return back("← Matkapäiväkirja","nav:home")+'<section class="panel stack"><div class="row"><div><div class="eyebrow">Tuntematon signaali · '+dialText(packCode(p.id)||codeOf(S.dials))+'</div><h2>Koordinaattien selvitys</h2></div>'+badge("◆ "+S.wallet,"gold")+'</div><p>Tunnista paikka ja aika haluamassasi järjestyksessä. Molempien tunnistamisesta voi saada 100 pistettä.</p><div class="unlocktabs05">'+tab("place",pl,"Missä?",a.foundPlace)+tab("time",ti,"Milloin?",a.foundTime)+'</div><form id="unlock-form" class="stack">'+coordActions05(block,a,k)+(k==="time"&&a.yearOffer06&&!ti?"":(k==="place"?pl:ti)?(pl&&ti?btn("Avaa tutkimuskohde","u10-open","full"):btn(k==="place"?"Jatka ajan tunnistukseen":"Jatka paikan tunnistukseen","u05-tab:"+(k==="place"?"time":"place"),"full")):'<button class="btn full" type="submit">Lukitse '+(k==="place"?"paikkaveikkaus":"vuosiarvaus")+'</button>')+'</form>'+(ti&&k!=="time"&&typeof yearPanel07==="function"?yearPanel07(p,yearResult07(p,a)):"")+(a.message&&!(k==="place"?pl:ti)?'<div class="feedback">'+esc(a.message)+'</div>':"")+'<small>Viimeinen vihje paljastaa kyseisen koordinaatin ja antaa siitä 0 p. Läheisen vuosiarvauksen voi hyväksyä tai yrittää uudelleen. Kauas osuva vuosi avaa seuraavan vihjeen.</small></section>';
 };
 function reveal05(a,k,p){
@@ -206,6 +207,7 @@ nextQ=function(){
 };
 /* Historical game 1: a mobile five-in-a-row adaptation. */
 function gameInit05(kind){
+ if(kind==="probe12")return {kind,started:false,done:false,score:0,pos:42,energy:27,found:[],visited:[42],status:"Valitse viereinen ruutu. Kerää kaikki kolme mittausta ja saavuta yhteysasema."};
  if(kind==="gomoku"){
   let g={kind,started:false,done:false,score:0,board:Array(81).fill(0),last:null,moves:0,status:"Sinä aloitat mustilla kivillä."};
   if(rnd(2)){g.board[40]=2;g.last=40;g.moves=1;g.status="Vastustaja aloitti valkoisella kivellä."}return g
@@ -270,9 +272,30 @@ function urGame05(g){
  return '<div class="g05-status"><strong>Sinä '+g.pawns[0].filter(x=>x===FIN05).length+'/4 maalissa</strong><strong>Vastustaja '+g.pawns[1].filter(x=>x===FIN05).length+'/4</strong></div>'+board+'<div class="ur-dice05">'+(g.dice.length?g.dice:[null,null,null,null]).map(d=>'<span class="'+(d===1?"lit05":"")+'">'+(d===null?"◇":d?"◆":"◇")+'</span>').join("")+'<strong>'+(g.roll===null?"—":g.roll)+'</strong></div><div class="feedback">'+esc(g.status)+'</div>'+btn(g.turn===1?"Vastustajan vuoro":"Heitä neljää noppaa","g05-roll","full",g.roll!==null)+
  '<div class="ur-pawns05">'+g.pawns[0].map((pos,i)=>{let m=legal.find(v=>v.i===i);return btn("● "+(i+1)+" · "+(pos<0?"Lähtö":pos===FIN05?"Maalissa":"Askel "+(pos+1))+(m?" → "+(m.next===FIN05?"maali":m.next+1):""),"g05-pawn:"+i,"secondary full",!m)}).join("")+'</div><p>Kumpikin kulkee omaa aloituskaistaa pitkin, keskellä kilpaillaan samoista ruuduista ja lopussa palataan omaan kaistaan. Ruusuke ✺ antaa lisäheiton ja suojaa nappulaa. Vastustajan tavalliselle ruudulle saapuva nappula palauttaa sen lähtöön. Maali vaatii tasan oikean silmäluvun. Pelissä ei käytetä oikeaa rahaa.</p>';
 }
+const PROBE12={start:42,exit:6,stations:[9,24,39],rocks:new Set([3,10,15,17,19,22,29,31,34,37,44,47]),hot:new Set([8,12,16,20,25,30,40])};
+function probeNeighbors12(pos){return [pos-7,pos+7,...(pos%7>0?[pos-1]:[]),...(pos%7<6?[pos+1]:[])].filter(i=>i>=0&&i<49&&!PROBE12.rocks.has(i))}
+function probeStep12(i){
+ const g=game05();if(!g||g.done||g.kind!=="probe12"||!probeNeighbors12(g.pos).includes(i))return;
+ const cost=PROBE12.hot.has(i)?2:1;
+ if(g.energy<cost)return;
+ g.pos=i;g.energy-=cost;if(!g.visited.includes(i))g.visited.push(i);
+ if(PROBE12.stations.includes(i)&&!g.found.includes(i))g.found.push(i);
+ if(i===PROBE12.exit&&g.found.length===3)return gameDone05(200,"Kaikki mittaukset siirretty arkistoon. Energiaa jäljellä "+g.energy+".");
+ if(g.energy===0||!probeNeighbors12(i).some(x=>g.energy>=(PROBE12.hot.has(x)?2:1)))return gameDone05(35*g.found.length,"Energia loppui. Mittauksia saatiin "+g.found.length+"/3.");
+ g.status=i===PROBE12.exit?"Yhteysasema saavutettu, mutta kaikkia mittauksia ei ole kerätty.":g.found.includes(i)?"Mittaus tallennettu.":"Jatka tutkimusreittiä.";
+ save();render()
+}
+function probeView12(g){
+ const steps=probeNeighbors12(g.pos);
+ return '<div class="probe-hud12"><div><small>Energia</small><strong>'+g.energy+'/27</strong></div><div><small>Mittaukset</small><strong>'+g.found.length+'/3</strong></div></div>'+bar(g.energy,27)+'<div class="probe-board12" role="group" aria-label="Luotaimen reittipulma">'+Array.from({length:49},(_,i)=>{
+ const rock=PROBE12.rocks.has(i),hot=PROBE12.hot.has(i),station=PROBE12.stations.includes(i),done=g.found.includes(i),here=g.pos===i,exit=i===PROBE12.exit;
+ const label=here?"Luotain":rock?"Este":exit?"Yhteysasema":station?done?"Tutkittu mittausasema":"Mittausasema":hot?"Kuuma alue":"Vapaa alue";
+ return '<button type="button" class="probe-tile12 '+(rock?"rock12 ":hot?"hot12 ":"")+(station?"station12 ":"")+(exit?"exit12 ":"")+(here?"here12 ":"")+(g.visited.includes(i)?"visited12 ":"")+'" data-a="g05-probe:'+i+'" aria-label="'+label+'" '+(!steps.includes(i)||g.energy<(hot?2:1)?"disabled":"")+'>'+ (here?"◉":rock?"◆":exit?"⌁":station?done?"✓":"◎":hot?"≋":"·")+'</button>'
+ }).join("")+'</div><div class="probe-legend12"><span>◎ Mittaus</span><span>◆ Este</span><span>≋ Kuuma (2 energiaa)</span><span>⌁ Yhteysasema</span></div><p class="feedback">'+esc(g.status)+'</p><p>Siirry vain viereiseen ruutuun. Tavallinen siirto kuluttaa yhden energian, kuuma alue kaksi. Kerää kolme mittausta ja saavuta yhteysasema. Onnistuminen 200 p; energian loppuessa 35 p per mittaus.</p>';
+}
 function specialView05(){
  let a=S.active,p=byId(a?.id),g=game05(),sp=p?.special05;if(!g||!sp)return hub();
- return back("← Tutkimusvalikko","hub")+'<section class="panel stack special-panel05"><div class="row"><div><div class="eyebrow">SPECIAL · Historiallinen peli</div><h2>'+esc(sp.name)+'</h2></div>'+badge("200 p","gold")+'</div>'+art03(p,"room","special-art05")+'<p>'+esc(sp.brief)+'</p>'+(g.done?'<div class="feedback good"><strong>Peli päättynyt.</strong><p>'+esc(g.summary)+'</p><p>Pisteet tallennettu matkaraporttiin.</p></div>'+btn("Palaa tutkimusvalikkoon","g05-back","full"):(g.kind==="gomoku"?boardGame05(g):urGame05(g))+btn("Lopeta peli kesken","g05-abort","secondary smallbtn"))+'<small>Historiallisesta pelistä tehty Chronatlaksen sovellus. Tarkemmat lähteet matkaraportissa.</small></section>';
+ return back("← Tutkimusvalikko","hub")+'<section class="panel stack special-panel05"><div class="row"><div><div class="eyebrow">SPECIAL · '+(g.kind==="probe12"?"Tutkimuspulma":"Historiallinen peli")+'</div><h2>'+esc(sp.name)+'</h2></div>'+badge("200 p","gold")+'</div>'+art03(p,"room","special-art05")+'<p>'+esc(sp.brief)+'</p>'+(g.done?'<div class="feedback good"><strong>Peli päättynyt.</strong><p>'+esc(g.summary)+'</p><p>Pisteet tallennettu matkaraporttiin.</p></div>'+btn("Palaa tutkimusvalikkoon","g05-back","full"):(g.kind==="probe12"?probeView12(g):g.kind==="gomoku"?boardGame05(g):urGame05(g))+btn("Lopeta peli kesken","g05-abort","secondary smallbtn"))+'<small>'+(g.kind==="probe12"?"Kuvitteellinen luotainpulma, ei todellinen lentorata.":"Historiallisesta pelistä tehty Chronatlaksen sovellus. Tarkemmat lähteet matkaraportissa.")+'</small></section>';
 }
 runView=function(){return IS05()&&S.active.specialOpen05?"special05":V4.runView()};
 go=function(to){if(IS05()&&to==="hub"&&S.active.specialOpen05){S.active.specialOpen05=false;save()}V4.go(to)};
@@ -341,6 +364,7 @@ document.addEventListener("click",e=>{
  if(action==="g05-open"&&!g.done&&a.qi===a.questions.length){a.specialOpen05=true;a.inQuiz=false;g.started=true;save();go("special05");return}
  if(action==="g05-back"){a.specialOpen05=false;save();go("hub");return}
  if(!a.specialOpen05||g.done)return;
+ if(action==="g05-probe"&&g.kind==="probe12")return probeStep12(+value);
  if(action==="g05-board")return boardMove05(+value);
  if(action==="g05-roll"||action==="g05-pawn")return urAction05(action,value);
  if(action==="g05-abort"&&confirm("Lopetetaanko peli tältä matkalta? Peliä ei voi aloittaa uudelleen samalla matkalla."))return gameDone05(0,"Peli päätettiin kesken.");

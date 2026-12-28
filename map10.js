@@ -85,5 +85,15 @@ render=function(){renderBefore10();mapsVisible10()};
 document.addEventListener("toggle",e=>{if(e.target.open)mapsVisible10()},true);
 document.addEventListener("click",e=>{let t=e.target.closest('[data-a="u10-open"]');if(!t||working)return;e.preventDefault();e.stopImmediatePropagation();if(S.active?.mode==="unlock"&&S.active.foundTime!==null&&S.active.foundPlace!==null)maybeUnlock05(true)},true);
 const settingsBefore10=settings;
-settings=function(){return settingsBefore10().replace("0.9.0","1.1.0")};
+settings=function(){return settingsBefore10().replace("0.9.0","1.2.0")};
 render();
+document.addEventListener("click",e=>{
+ const trigger=e.target.closest?.("[data-diagram12]");if(!trigger)return;
+ const image=trigger.parentElement?.querySelector(".quizphoto")||document.querySelector(".quizphoto");
+ if(!image)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ let d=document.createElement("dialog");d.className="diagram-dialog12";d.setAttribute("aria-label","Suurennettu tehtäväkaavio");
+ d.innerHTML='<div class="row"><strong>Kaavio · vieritä nähdäksesi koko kuvan</strong><button type="button" class="btn secondary smallbtn">Sulje</button></div><div class="diagram-scroll12"><img alt="Suurennettu kaavio"></div>';
+ d.querySelector("img").src=image.src;d.querySelector("button").onclick=()=>d.close();
+ d.addEventListener("close",()=>d.remove(),{once:true});document.body.appendChild(d);d.showModal();
+},true);

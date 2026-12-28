@@ -481,3 +481,5 @@ VERSIO 1.1
 assets/expansion11.png – Chronatlas-projektin alkuperäiset tekoälykuvitukset, ei dokumentaarisia valokuvia.
 assets/diagram11-*.png – Chronatlas-projektin omat kaaviot; tietolähteet tehtäväpalautteissa.
 assets/map11-*.png – Natural Earth 1:10m, public domain.
+
+1.2: Avaruuskohteiden uudet kuvitukset (space12.webp): Chronatlas, tekoälyllä tuotettu kuvitteellinen kuvitus, ei arkistokuva. Uudet kaaviot ovat Chronatlaksen itse laadittuja havainnollistuksia; niiden faktalähteet näkyvät tehtävien palauteosioissa. Koordinaattiruudukot perustuvat IAU/USGS Gazetteer of Planetary Nomenclature -nimistötietoihin, eivät pintakartta-aineistoon.

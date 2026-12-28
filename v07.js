@@ -6,7 +6,7 @@ const MODULES07=[
  {id:"ancient",name:"Muinaishistorian moduuli",icon:"⌛",desc:"Kadonneet kaupungit ja varhaiset sivilisaatiot",need:2,ids:["p-7f2","p-6ae","p-r73","p-q11"]},
  {id:"relief",name:"Vuoristo- ja geologiamoduuli",icon:"▲",desc:"Vuoristot, tulivuoret ja Maan geologinen kehitys",need:3,ids:["p-s93","p-k11"]},
  {id:"depth",name:"Valtameri- ja napamoduuli",icon:"≋",desc:"Valtameret, syvänmeret ja napaseudut",need:4,ids:["p-4bb","p-9d8","p-b11"]},
- {id:"space",name:"Aurinkokuntamoduuli",icon:"✦",desc:"Kuu, planeetat ja avaruustutkimus",need:6,ids:["p-e02","p-2c6","p-v85","p-n51","p-t11"]}
+ {id:"space",name:"Aurinkokuntamoduuli",icon:"✦",desc:"Kuu, planeetat ja avaruustutkimus",need:5,ids:["p-e02","p-2c6","p-v85","p-n51","p-t11","p-w12","p-f12","p-h12","p-x12"]}
 ];
 const MEDALS07=[{min:950,name:"Timantti",color:"#87f8ff",glyph:"◆",cls:"diamond"},{min:800,name:"Kulta",color:"#f8cc77",glyph:"✦",cls:"gold"},{min:600,name:"Hopea",color:"#cedbe8",glyph:"✦",cls:"silver"},{min:400,name:"Pronssi",color:"#d39c76",glyph:"✦",cls:"bronze"},{min:0,name:"Tutkittu",color:"#8aa9b8",glyph:"✓",cls:"cleared"}];
 const cleared07=()=>PACKS.filter(p=>!p.bonus07&&record(p.id)?.history?.length);
@@ -15,16 +15,25 @@ const latest07=p=>{let r=record(p.id);return r?.history?.length?r.latest+r.unloc
 const medal07=n=>n===null?null:MEDALS07.find(m=>n>=m.min);
 const medalTag07=n=>{let m=medal07(n);return m?'<span class="medal07 '+m.cls+'">'+m.glyph+' '+m.name+'</span>':""};
 function replayFee07(r){return (r?.replays||0)<2?20:30}
+function spaceProgress12(){
+ const finished=cleared07(),results=finished.map(best07);
+ return {count:finished.length,silver:results.filter(x=>x>=600).length,total:sum(results)};
+}
+function moduleReady12(m){
+ if(m.id!=="space")return cleared07().length>=m.need;
+ const {count,silver,total}=spaceProgress12();
+ return count>=5&&(silver>=5||total>=4000);
+}
 function ensure07(){
  if(!S.achievements07||typeof S.achievements07!=="object")S.achievements07={};
  if(!Array.isArray(S.modules07))S.modules07=[];
- for(const m of MODULES07)if(!S.modules07.includes(m.id)&&(cleared07().length>=m.need||m.ids.some(id=>record(id)?.unlocked)))S.modules07.push(m.id);
+ for(const m of MODULES07)if(!S.modules07.includes(m.id)&&(moduleReady12(m)||m.ids.some(id=>record(id)?.unlocked)))S.modules07.push(m.id);
  if(!S.secretUnlocked07&&(record("p-z47")?.unlocked||cleared07().length>=5&&cleared07().filter(p=>best07(p)>=800).length>=3&&MODULES07.filter(m=>m.ids.some(id=>best07(byId(id))>=800)).length>=2))S.secretUnlocked07=true;
 }
 function eligible07(p){
  if(p.bonus07)return !!S.secretUnlocked07;
  // Computing eligibility before 0.7 initializes is safe during the earlier render passes.
- let m=MODULES07.find(m=>m.ids.includes(p.id));return !!m&&(S.modules07?.includes(m.id)||cleared07().length>=m.need);
+ let m=MODULES07.find(m=>m.ids.includes(p.id));return !!m&&(S.modules07?.includes(m.id)||moduleReady12(m)||m.ids.some(id=>record(id)?.unlocked));
 }
 const ACH07=[
  ["first","Ensimmäinen matka","Tallenna ensimmäinen tutkimusmatka.","◉",5,()=>completed()>=1],
@@ -147,14 +156,17 @@ function stats07(list){
 function moduleList07(){
  ensure07();let n=cleared07().length;
  return '<section class="panel section stack"><div class="row"><h2>Tutkimusmoduulit</h2>'+badge(MODULES07.filter(m=>S.modules07.includes(m.id)).length+"/"+MODULES07.length,"good")+'</div>'+MODULES07.map(m=>{
-  let open=S.modules07.includes(m.id),count=m.ids.filter(id=>record(id)?.history?.length).length;return '<div class="module07 '+(open?"open07":"locked07")+'"><div class="module-icon07">'+m.icon+'</div><div class="module-main07"><strong>'+m.name+'</strong><small>'+esc(m.desc)+'</small><small>'+ (open?"Avattu · "+count+"/"+m.ids.length+" tutkittu":"Lukittu · "+Math.min(n,m.need)+"/"+m.need+" valmistunutta matkaa")+'</small>'+(!open?bar(n,m.need):"")+'</div><span class="module-status07">'+(open?"✓":"🔒")+'</span></div>'
+  let open=S.modules07.includes(m.id),count=m.ids.filter(id=>record(id)?.history?.length).length;
+  const prog=spaceProgress12();
+  const spaceStatus='<div class="space-progress12"><small>Vähintään 600 p: '+Math.min(5,prog.silver)+'/5 kohdetta</small>'+bar(Math.min(5,prog.silver),5)+'<small>TAI yhteispisteet: '+points(prog.total)+' / 4 000 p</small>'+bar(Math.min(4000,prog.total),4000)+'<small>Valmistuneita eri kohteita '+Math.min(5,prog.count)+'/5 · kunkin kohteen paras tulos lasketaan kerran.</small></div>';
+  return '<div class="module07 '+(open?"open07":"locked07")+'"><div class="module-icon07">'+m.icon+'</div><div class="module-main07"><strong>'+m.name+'</strong><small>'+esc(m.desc)+'</small><small>'+ (open?"Avattu · "+count+"/"+m.ids.length+" tutkittu":m.id==="space"?"Lukittu · osaaminen tai kokemus":"Lukittu · "+Math.min(n,m.need)+"/"+m.need+" valmistunutta matkaa")+'</small>'+(!open?(m.id==="space"?spaceStatus:bar(n,m.need)):"")+'</div><span class="module-status07">'+(open?"✓":"🔒")+'</span></div>'
  }).join("")+'<div class="module07 '+(S.secretUnlocked07?"open07 secret07":"locked07")+'"><div class="module-icon07">✷</div><div class="module-main07"><strong>Salattu taajuus</strong><small>'+ (S.secretUnlocked07?"Bonusyhteys avattu! Etsi uusi signaali aikakoneella.":"Aukeaa viiden valmistuneen tavallisen matkan jälkeen, kun kolme eri kohdetta on saanut kultatuloksen (≥ 800 p) vähintään kahdesta moduulista.")+'</small></div><span class="module-status07">'+(S.secretUnlocked07?"✓":"🔒")+'</span></div></section>';
 }
 function artifact07(p,large=false){
  const r=record(p.id),i=PACKS.indexOf(p),done=!!r?.history?.length,n=latest07(p);
  if(!done)return '<article class="artifact-card07 locked07"><div class="artifact-img07 mystery07">?</div><strong>Tuntematon artefakti</strong><small>Tutki kohde loppuun</small></article>';
  let x=(i%4)*100/3,y=Math.floor(i/4)*100/3;
- return '<article class="artifact-card07 '+(large?"large07":"")+'"><div class="artifact-img07 '+(Number.isInteger(p.artIndex11)?"artifact11":"")+'" role="img" aria-label="'+esc(p.item)+' – pelin kuvitus" style="--artifact-x:'+x+'%;--artifact-y:'+y+'%;--art11-x:'+(Number.isInteger(p.artIndex11)?p.artIndex11*25:0)+'%"><span class="artifact-label07">◈ '+String(i+1).padStart(2,"0")+'</span></div><div class="artifact-detail07"><div class="row"><small>'+esc(p.title)+'</small>'+medalTag07(n)+'</div><strong>'+esc(p.item)+'</strong><small>'+esc(p.subtitle)+' · paras '+points(best07(p))+' p</small></div></article>'
+ return '<article class="artifact-card07 '+(large?"large07":"")+'"><div class="artifact-img07 '+(Number.isInteger(p.artIndex12)?"artifact12":Number.isInteger(p.artIndex11)?"artifact11":"")+'" role="img" aria-label="'+esc(p.item)+' – pelin kuvitus" style="--artifact-x:'+x+'%;--artifact-y:'+y+'%;--art11-x:'+(Number.isInteger(p.artIndex11)?p.artIndex11*25:0)+'%;--art12-x:'+(Number.isInteger(p.artIndex12)?p.artIndex12*100/3:0)+'%"><span class="artifact-label07">◈ '+String(i+1).padStart(2,"0")+'</span></div><div class="artifact-detail07"><div class="row"><small>'+esc(p.title)+'</small>'+medalTag07(n)+'</div><strong>'+esc(p.item)+'</strong><small>'+esc(p.subtitle)+' · paras '+points(best07(p))+' p</small></div></article>'
 }
 function collection07(){
  let reached=PACKS.filter(p=>record(p.id)?.history?.length),remaining=PACKS.filter(p=>!p.bonus07).length-cleared07().length;

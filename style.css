@@ -229,3 +229,18 @@ body[data-theme]:not([data-theme=base]) .btn:not(.secondary):not(.gold):not(.dan
 .neptune11{width:100%;max-width:250px;aspect-ratio:4/5;background:url("assets/expansion11.png") 100% 0%/500% 200% no-repeat;border-radius:14px;margin:auto}
 
 body[data-theme="jungle"]{--a:#9de5a8;--gold:#ffce85;--line:#3a5a4b;background:radial-gradient(ellipse at 75% -10%,#2a5140,#091a1a 65%)}
+/* 1.2 – space archive, progression and scientific mission route */
+.space-progress12{display:grid;gap:6px;margin-top:8px}.space-progress12 small{line-height:1.45;display:block}.space-progress12 .progress{height:7px}.module-main07{min-width:0}
+.art12{display:flex;align-items:center;justify-content:center;aspect-ratio:1.55;background:radial-gradient(ellipse at center,#1b3148,#050a12);overflow:hidden}
+.art12-cell{height:100%;aspect-ratio:1;max-width:100%;background-image:url("assets/space12.webp");background-size:400% 200%;background-position:var(--art12-x) 0%;background-repeat:no-repeat;border-radius:8px}
+.art12.clue12-close .art12-cell{transform:scale(1.7);transform-origin:center}
+.art12.time12 .art12-cell{background-position:var(--art12-x) 100%}
+.artifact-img07.artifact12{background-image:url("assets/space12.webp");background-size:400% 200%;background-position:var(--art12-x) 100%;aspect-ratio:1}
+.probe-hud12{display:flex;justify-content:space-between;gap:12px;padding:12px;border:1px solid #396273;border-radius:12px;background:#0b2233}
+.probe-hud12 div{display:grid;gap:4px}.probe-hud12 strong{font-size:1.3rem;color:#c3f5e8}
+.probe-board12{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:6px;background:#07131c;border:1px solid #33586b;border-radius:12px}
+.probe-tile12{aspect-ratio:1;min-width:0;padding:0;border:1px solid #345365;border-radius:6px;background:#122e39;color:#b1c6d1;font-size:clamp(14px,5vw,25px);display:grid;place-items:center}
+.probe-tile12:not(:disabled){border:2px solid #d5b978;background:#20434c;cursor:pointer}.probe-tile12:disabled{opacity:1}.probe-tile12.rock12{background:repeating-linear-gradient(130deg,#20303b,#20303b 5px,#3e4148 5px,#3e4148 7px);color:#82919a}.probe-tile12.hot12{background:#60382d;color:#ffb077}.probe-tile12.station12{background:#1c4d48;color:#90f4c8}.probe-tile12.exit12{background:#423656;color:#e0c3ff}.probe-tile12.here12{color:#08121c;background:#f8cc77;border-color:#fff1b1;box-shadow:0 0 10px #f8cc7790}.probe-tile12.visited12:not(.here12):not(.station12):not(.exit12):not(.hot12){color:#63bbba}
+.probe-legend12{display:flex;flex-wrap:wrap;gap:6px 12px;color:#bbcad5;font-size:.81rem}
+.diagram-dialog12{background:#0b1722;color:#edf6fb;border:1px solid #3c6171;border-radius:16px;max-width:calc(100vw - 16px);width:min(920px,calc(100vw - 16px));max-height:90dvh;padding:14px;box-shadow:0 15px 70px #000b}
+.diagram-dialog12::backdrop{background:#000c}.diagram-scroll12{overflow:auto;max-height:calc(90dvh - 80px);margin-top:10px;touch-action:pan-x pan-y}.diagram-scroll12 img{display:block;width:max(680px,100%);height:auto;max-width:none}.diagram-dialog12 .row{justify-content:space-between}
