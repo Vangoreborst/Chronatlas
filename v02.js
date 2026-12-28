@@ -382,7 +382,7 @@ document.addEventListener("click",e=>{
  let a=S.active,g=a?.challenge;
  switch(action){
  case "dial":case "dialback":S.dials[+value]=(S.dials[+value]+(action==="dial"?1:7))%8;save();render();break;
- case "dialrandom":S.dials=Array.from({length:4},()=>rnd(8));save();render();break;
+ case "dialrandom":S.dials=(typeof ensureSignals13==="function"?freeCode().split("").map(Number):Array.from({length:4},()=>rnd(8)));save();render();break;
  case "dialload":if(packCode(value)){S.dials=packCode(value).split("").map(Number);save();render()}break;
  case "upgrade":if(!S.upgrades.scanner&&spend(40)){S.upgrades.scanner=true;save();render()}break;
  case "paid-hint":if(a?.mode==="unlock"&&a.hint<byId(a.id).clues.length-1&&spend(HINT_COST)){a.freeHints=(a.freeHints||0)+1;hint()}break;

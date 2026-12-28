@@ -123,8 +123,8 @@ function getCartImage08(path,onready){
 function mapSetup08(){
  if(!newSave())return M08.setupMap();
  let canvas=el("map02"),q=currentQ(),s=S.active.qstate;if(!canvas||!q||!s)return;
- let r=mapProfile08(q),key=regionKey08(q),answered=!!s.feedback,showAnswer=answered&&![3,4].includes(S.active.layout),W=canvas.width,H=canvas.height,aspect=W/H,ctx=canvas.getContext("2d");
- let first=normalizeView08(fit08(r.start,r,aspect),r),view=showAnswer&&s.pin?normalizeView08(fitAnswer08(q,s,r,aspect),r):s.mapView08?.region===key&&Number.isFinite(s.mapView08.h)?normalizeView08({x:s.mapView08.x,y:s.mapView08.y,h:s.mapView08.h},r):{...first};
+ let original=mapProfile08(q),r=original.moon?original:MAP08.world,key=original.moon?"moon":"world13",answered=!!s.feedback,showAnswer=answered&&![3,4].includes(S.active.layout),W=canvas.width,H=canvas.height,aspect=W/H,ctx=canvas.getContext("2d");
+ let first=r.moon?normalizeView08(fit08(r.start,r,aspect),r):{x:0,y:0,h:180},view=showAnswer&&s.pin?normalizeView08(fitAnswer08(q,s,r,aspect),r):s.mapView08?.region===key&&Number.isFinite(s.mapView08.h)?normalizeView08({x:s.mapView08.x,y:s.mapView08.y,h:s.mapView08.h},r):{...first};
  let base=null,local=null,pr=projection08(view,r,W,H),ready=false;
  function imagePart(img,box,shift=0){
   if(!img||!img.naturalWidth)return;
@@ -145,15 +145,16 @@ function mapSetup08(){
  }
  function marker(co,color,label){
   let [x,y]=pr.point(co);if(x<-30||x>W+30||y<-30||y>H+30)return;
-  const scale=W/(canvas.getBoundingClientRect().width||W),z=Math.max(1,first.h/view.h),rad=Math.max(2.4,6.3/Math.sqrt(z))*scale;
-  ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.strokeStyle="#fff";ctx.lineWidth=3*scale;ctx.stroke();
-  ctx.strokeStyle=color;ctx.lineWidth=1.6*scale;ctx.stroke();
+  const scale=W/(canvas.getBoundingClientRect().width||W),z=Math.max(1,first.h/view.h),rad=Math.max(1.7,6.0/Math.sqrt(z))*scale;
+  ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.strokeStyle="#fff";ctx.lineWidth=Math.max(1.1,2.4/Math.sqrt(z))*scale;ctx.stroke();
+  ctx.strokeStyle=color;ctx.lineWidth=Math.max(.8,1.5/Math.sqrt(z))*scale;ctx.stroke();
  }
  function draw(){
   normalizeView08(view,r);pr=projection08(view,r,W,H);
   ctx.fillStyle=r.moon?"#293440":"#9ec7d8";ctx.fillRect(0,0,W,H);
   if(base)paint(base,r.moon||r.polar?r:MAP08.world);
   if(local&&r!==MAP08.world&&!r.moon&&!r.polar)paint(local,r);
+  if(r===MAP08.world&&typeof paintWorld13==="function")paintWorld13(ctx,pr,view,W,H,redraw13);
   if(!ready){ctx.fillStyle="#183345";ctx.font="bold 27px system-ui";ctx.textAlign="center";ctx.fillText("Kartta latautuu…",W/2,H/2);ctx.textAlign="left"}
   if(showAnswer&&s.pin){let a=pr.point(s.pin),b=pr.point(q.answer);ctx.strokeStyle="#cb7020";ctx.lineWidth=4;ctx.setLineDash([12,8]);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();ctx.setLineDash([])}
   if(s.pin)marker(s.pin,"#ec9851");
@@ -200,12 +201,13 @@ function mapSetup08(){
  });
  mapController={zoom:f=>zoom(f),reset:()=>{view={...first};draw();persist()},wide08:()=>{view=normalizeView08({...view,h:Math.min(r.polar?140:180,Math.max(view.h*1.65,first.h*1.6))},r);draw();persist()}};
  function stillHere(){return el("map02")===canvas}
+ function redraw13(){if(stillHere())draw()}
  draw();
  if(r.moon||r.polar)getCartImage08(r.asset,i=>{if(stillHere()){base=i;ready=true;draw()}});
  else{
   // Regional raster shown in preference to the world at useful local scales.
   getCartImage08(MAP08.world.asset,i=>{if(stillHere()){base=i;ready=true;draw()}});
-  if(key!=="world")getCartImage08(r.asset,i=>{if(stillHere()){local=i;ready=true;draw()}})
+  if(r!==MAP08.world)getCartImage08(r.asset,i=>{if(stillHere()){local=i;ready=true;draw()}})
  }
 }
 setupMap=function(){return mapSetup08()};

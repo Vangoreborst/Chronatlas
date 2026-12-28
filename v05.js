@@ -135,7 +135,8 @@ function conflict06(a,b,strict=true){
 }
 function choose05(p,r){
  let by=Object.fromEntries(p.questions.map(q=>[q.id,q])),seen=new Set(r.seen||[]),prev=new Set(r.history?.at(-1)?.questionIds||[]);
- const sorted=xs=>shuffle(xs).filter(x=>by[x]&&!by[x].retired).sort((a,b)=>Number(seen.has(a))-Number(seen.has(b))||Number(prev.has(a))-Number(prev.has(b)));
+ const leaked=id=>typeof clueLeak13==="function"&&clueLeak13(by[id],p);
+ const sorted=xs=>shuffle(xs).filter(x=>by[x]&&!by[x].retired).sort((a,b)=>Number(leaked(a))-Number(leaked(b))||Number(seen.has(a))-Number(seen.has(b))||Number(prev.has(a))-Number(prev.has(b)));
  let best=null,bestValue=-Infinity;
  const ids=[...new Set([...p.knowledge05,...p.visual05])],cache={};
  for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){let a=by[ids[i]],b=by[ids[j]],val=conflict06(a,b,false)?2:conflict06(a,b,true)?1:0;cache[ids[i]+"|"+ids[j]]=cache[ids[j]+"|"+ids[i]]=val}
@@ -169,9 +170,9 @@ function choose05(p,r){
   }
   let size=k.length+v.length,valid=k.length===KNOW05&&v.length===VIS05;
   let strictConflicts=all.reduce((z,x,i)=>z+all.slice(0,i).filter(y=>conflict(x,y,true)).length,0);
-  let score=size*1000+(valid?10000:0)+k.filter(id=>["tf07","risk07","match07"].includes(by[id].type)).length*500-strictConflicts*1000-all.filter(x=>seen.has(x)).length*12-all.filter(x=>prev.has(x)).length*3+new Set(v.map(x=>visualType(by[x]))).size*5;
+  let score=size*1000+(valid?10000:0)+k.filter(id=>["tf07","risk07","match07"].includes(by[id].type)).length*500-strictConflicts*1000-all.filter(leaked).length*300-all.filter(x=>seen.has(x)).length*12-all.filter(x=>prev.has(x)).length*3+new Set(v.map(x=>visualType(by[x]))).size*5;
   if(score>bestValue){bestValue=score;best={k:k.slice(),v:v.slice(),strictConflicts}}
-  if(valid&&strictConflicts===0&&k.filter(id=>["tf07","risk07","match07"].includes(by[id].type)).length===3&&all.every(x=>!seen.has(x)))break;
+  if(valid&&strictConflicts===0&&k.filter(id=>["tf07","risk07","match07"].includes(by[id].type)).length===3&&all.every(x=>!seen.has(x)&&!leaked(x)))break;
  }
  // Fallback only for a legacy incomplete content pack; never duplicate an ID.
  let {k,v}=best;

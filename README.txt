@@ -1,5 +1,5 @@
 CHRONATLAS – KADONNUT TIETO
-GitHub Pages / PWA – versio 1.2.0
+GitHub Pages / PWA – versio 1.3.0
 
 KÄYNNISTÄMINEN
 GitHub Pages: pura paketti repositorion juureen, niin että index.html,
@@ -173,3 +173,5 @@ source määrittelevät kohteen ja lähteet.
 Lisää kuvat assets-kansioon ja SW:n FILES-listaan, muuta CACHE.
 Uudet kohteet lisätään MODULES07-listaan (v07.js).
 Älä lue sisältötiedostoja, jos haluat säilyttää yllätykset!
+
+1.3.0: Erikoissignaalit, pysyvät ansaitut koordinaattikoodit, maailmanlaajuinen Natural Earth -vektorikartta, vaiheittaiset avaruuspalkinnot, Atlas-pistetiedot, vuosiarvauksen tarkkuuteen suhteutettu uusinta ja korjatut kysymykset.
