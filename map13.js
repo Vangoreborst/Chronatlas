@@ -38,7 +38,21 @@ function band13(ix,redraw){
  return null
 }
 function paintWorld13(ctx,pr,view,W,H,redraw){
- if(view.h>45)return;
+ if(view.h>45){
+  // Generalized border geometry at broad scales: no answer-dependent data.
+  if(typeof BORDERS14!=="undefined"){
+   ctx.save();ctx.strokeStyle="#82735b";ctx.lineWidth=2.2;ctx.lineJoin="round";ctx.lineCap="round";
+   ctx.beginPath();
+   for(let line of BORDERS14)for(let shift of [-360,0,360]){
+    for(let i=0;i<line.length;i+=2){
+     const [x,y]=pr.xy(line[i]+shift,line[i+1]);
+     if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+   }
+   ctx.stroke();ctx.restore()
+  }
+  return
+ }
  const left=Math.floor((pr.west+180)/15),right=Math.floor((pr.east+180)/15);
  const bottom=Math.max(0,Math.floor((pr.south+90)/15)),top=Math.min(11,Math.floor((pr.north+90)/15));
  for(let tx=left;tx<=right;tx++){
@@ -53,7 +67,7 @@ function paintWorld13(ctx,pr,view,W,H,redraw){
    ctx.lineJoin="round";ctx.lineCap="round";
    const unit=Math.max(pr.sx/W,pr.sy/H);
    ctx.lineWidth=unit*.75;ctx.strokeStyle="#8bb4c4";ctx.stroke(paths[2]);
-   ctx.lineWidth=unit*.85;ctx.strokeStyle="#b4a78d";ctx.stroke(paths[3]);
+   ctx.lineWidth=unit*1.65;ctx.strokeStyle="#82735b";ctx.stroke(paths[3]);
    ctx.restore()
   }
  }

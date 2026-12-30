@@ -251,3 +251,7 @@ body[data-theme="jungle"]{--a:#9de5a8;--gold:#ffce85;--line:#3a5a4b;background:r
 .signal13.space{border-color:#a78bc6}.signal13.depth{border-color:#588bb4}.signal13.relief{border-color:#bca07b}.signal13.secret{border-color:#cf869a}
 .signal-code13{font-size:clamp(23px,6.6vw,34px);letter-spacing:.25em;text-align:center;padding:11px 6px;border-radius:12px;background:#091622;color:#c7f5eb;font-weight:650}
 .modal .panel{max-height:88dvh;overflow-y:auto}
+
+.artifact-img07.artifact14{background-size:cover;background-position:center;aspect-ratio:1.2}.art14-neutral{height:100%;display:grid;place-items:center;background:radial-gradient(ellipse at center,#254351,#0b1922);font-size:clamp(2rem,10vw,4rem);color:#e4bd76}.mission03 .art14 img{object-position:center}
+
+.unlocktab05 .unlockvalue14{font-weight:600;line-height:1.25;white-space:normal;overflow-wrap:anywhere;color:var(--text,#e6eff6)}

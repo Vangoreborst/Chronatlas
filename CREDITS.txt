@@ -485,3 +485,7 @@ assets/map11-*.png – Natural Earth 1:10m, public domain.
 1.2: Avaruuskohteiden uudet kuvitukset (space12.webp): Chronatlas, tekoälyllä tuotettu kuvitteellinen kuvitus, ei arkistokuva. Uudet kaaviot ovat Chronatlaksen itse laadittuja havainnollistuksia; niiden faktalähteet näkyvät tehtävien palauteosioissa. Koordinaattiruudukot perustuvat IAU/USGS Gazetteer of Planetary Nomenclature -nimistötietoihin, eivät pintakartta-aineistoon.
 
 Maailmanlaajuinen v1.3 karttataso: Natural Earth 1:10m (public domain), land, lakes, rivers_lake_centerlines ja admin_0_boundary_lines_land; geometria pakattu, yleistetty noin 0,004–0,006 asteen toleranssilla. https://www.naturalearthdata.com/
+
+
+1.4 – Uudet kohteet
+visual14-*.webp: Chronatlasille luotu tekoälyavusteinen havainnekuvitus; ei valokuvia oikeista esineistä, arkistokuvia tai dokumentteja. Kaaviot ja lippukuvat: Chronatlasin omat havainnollistukset. Lähteet: UNESCO (Pompeji, Rapa Nui, Qin-mausoleumi, México ja Xochimilco), Eiffel-tornin viralliset historiatiedot, English Heritage, Pompejin arkeologinen puisto, Metropolitan Museum of Art. Tehtäväkohtaiset lähdelinkit ovat pelissä. borders14.js: Natural Earth 1:10m, bundlatusta kartta-aineistosta yleistetyt nykyiset valtiorajat (public domain).

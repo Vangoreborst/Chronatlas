@@ -2,8 +2,8 @@
 
 Suomenkielinen aikamatkaseikkailu: historiaa, maantiedettä, tiedettä ja kulttuuria.
 
-**Versio 1.3.0.** Peli toimii selaimessa ja asennettavana PWA-sovelluksena.
-Pelitallennus jää omalle laitteelle. Versiossa 1.3 ansaitaan erikoiskohteiden koordinaatit, koko maailman karttaa voi zoomata tarkempaan mittakaavaan, Atlas näyttää matkahistorian ja läheisen vuosiarvauksen uusintahinta riippuu tarkkuudesta. Vanhat tallennukset säilyvät samassa selaimessa. Ei mainoksia tai sovelluksen sisäisiä ostoja.
+**Versio 1.4.0.** Peli toimii selaimessa ja asennettavana PWA-sovelluksena.
+Pelitallennus jää omalle laitteelle. Versiossa 1.3 ansaitaan erikoiskohteiden koordinaatit, koko maailman karttaa voi zoomata tarkempaan mittakaavaan, Atlas näyttää matkahistorian ja läheisen vuosiarvauksen uusintahinta riippuu tarkkuudesta. Versiossa 1.4 on kuusi uutta kohdetta, kuvapainotteiset tehtäväpankit, automaattisesti kohdistettu tunnistuskartta, selkeämmät valtiorajat ja molemmat koordinaattitulokset. Vanhat tallennukset säilyvät samassa selaimessa. Ei mainoksia tai sovelluksen sisäisiä ostoja.
 
 ## GitHub Pages
 

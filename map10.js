@@ -11,12 +11,21 @@ function staticMap10(q,coords,review=false){
  return '<div class="mark-map10" data-map10="'+encoded+'"><div class="map10-tools"><button type="button" class="btn secondary smallbtn" data-mapcmd10="out" aria-label="Pienennä karttaa">−</button><button type="button" class="btn secondary smallbtn" data-mapcmd10="in" aria-label="Suurenna karttaa">+</button><button type="button" class="btn secondary smallbtn" data-mapcmd10="reset">Alkunäkymä</button><span class="map10-zoom"></span></div><canvas class="map10-canvas" width="1000" height="'+(r.polar?1000:r.moon?650:710)+'" tabindex="0" aria-label="Nimetön kartta, '+(review?"oma ja oikea merkintä":"kohde merkitty pienellä oranssilla renkaalla")+'. Raahaa tai nipistä zoomataksesi."></canvas><div class="map10-caption"><span class="map10-scale"></span><small>'+ (review?"Oranssi: arvauksesi · Vihreä: oikea":"Raahaa karttaa tai nipistä zoomataksesi.")+'</small></div><small>'+(r.moon?"NASA SVS – Kuu":"Natural Earth 1:10m – nimetön nykykartta")+'</small></div>'
 }
 staticMap08=staticMap10;
+function initialMark14(r,coords,review,aspect){
+ if(!review&&coords.length===1){
+  const [x,y]=plane08(coords[0],r);
+  return normalizeView08({x,y,h:r.moon?28:14},r);
+ }
+ return r===MAP08.world?{x:0,y:0,h:180}:normalizeView08(fit08(r.bbox,r,aspect),r)
+}
 function setupMark10(root){
  if(root.dataset.ready10)return;
  root.dataset.ready10="1";
  const {key,coords,review,qid}=JSON.parse(root.dataset.map10),r=MAP08[key],c=root.querySelector("canvas"),ctx=c.getContext("2d"),W=c.width,H=c.height,aspect=W/H;
  if(!ctx)return;
- const first=r===MAP08.world?{x:0,y:0,h:180}:normalizeView08(fit08(r.bbox,r,aspect),r);
+ // Identification already reveals the position, so start near the marked point.
+ // Placement still starts at the whole world (map08.js). Review retains its wider view.
+ const first=initialMark14(r,coords,review,aspect);
  const state=!review&&screen==="quiz"&&currentQ()?.id===qid?S.active?.qstate:null;
  const prior=state?.markView10;
  let view=prior?.qid===qid&&prior.key===key&&[prior.x,prior.y,prior.h].every(Number.isFinite)?normalizeView08({x:prior.x,y:prior.y,h:prior.h},r):{...first},pr=projection08(view,r,W,H),loaded=[],ready=false;
@@ -44,14 +53,14 @@ function setupMark10(root){
   layerList.forEach((v,i)=>{if(loaded[i]&&(i<baseCount||view.h<12))paint(loaded[i],v)});
   if(r===MAP08.world&&typeof paintWorld13==="function")paintWorld13(ctx,pr,view,W,H,redraw13);
   if(!ready){ctx.fillStyle="#183345";ctx.font="bold 28px system-ui";ctx.textAlign="center";ctx.fillText("Kartta latautuu…",W/2,H/2)}
-  const z=Math.max(1,first.h/view.h),pixel=W/(c.getBoundingClientRect().width||W),rad=Math.max(1.7,6.0/Math.sqrt(z))*pixel;
+  const z=Math.max(1,180/view.h),pixel=W/(c.getBoundingClientRect().width||W),rad=Math.max(1.7,6.0/Math.sqrt(z))*pixel;
   for(let [i,co] of coords.entries()){
    let [x,y]=pr.point(co);if(x<-rad||x>W+rad||y<-rad||y>H+rad)continue;
    // Hollow center: coastline and small islands remain visible.
    ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.strokeStyle="#fff";ctx.lineWidth=Math.max(1.1,2.4/Math.sqrt(z))*pixel;ctx.stroke();
    ctx.strokeStyle=review&&i===1?"#00a77a":"#d65f18";ctx.lineWidth=Math.max(.8,1.5/Math.sqrt(z))*pixel;ctx.stroke()
   }
-  root.querySelector(".map10-zoom").textContent=z.toFixed(1)+"×";
+  root.querySelector(".map10-zoom").textContent=(180/view.h).toFixed(1)+"×";
   let km=pr.sx*Math.PI/180*(r.moon?1737.4:6371)*(r.polar?1:Math.max(.05,Math.cos(view.y*Math.PI/180)));
   root.querySelector(".map10-scale").textContent="Kartalla ≈ "+points(km)+" km leveys";
  }
@@ -88,7 +97,7 @@ render=function(){renderBefore10();mapsVisible10()};
 document.addEventListener("toggle",e=>{if(e.target.open)mapsVisible10()},true);
 document.addEventListener("click",e=>{let t=e.target.closest('[data-a="u10-open"]');if(!t||working)return;e.preventDefault();e.stopImmediatePropagation();if(S.active?.mode==="unlock"&&S.active.foundTime!==null&&S.active.foundPlace!==null)maybeUnlock05(true)},true);
 const settingsBefore10=settings;
-settings=function(){return settingsBefore10().replace("0.9.0","1.3.0")};
+settings=function(){return settingsBefore10().replace("0.9.0","1.4.0")};
 render();
 document.addEventListener("click",e=>{
  const trigger=e.target.closest?.("[data-diagram12]");if(!trigger)return;
