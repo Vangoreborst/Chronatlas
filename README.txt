@@ -1,5 +1,5 @@
 CHRONATLAS – KADONNUT TIETO
-GitHub Pages / PWA – versio 1.4.0
+GitHub Pages / PWA – versio 1.4.1
 
 KÄYNNISTÄMINEN
 GitHub Pages: pura paketti repositorion juureen, niin että index.html,
@@ -177,3 +177,5 @@ Uudet kohteet lisätään MODULES07-listaan (v07.js).
 1.3.0: Erikoissignaalit, pysyvät ansaitut koordinaattikoodit, maailmanlaajuinen Natural Earth -vektorikartta, vaiheittaiset avaruuspalkinnot, Atlas-pistetiedot, vuosiarvauksen tarkkuuteen suhteutettu uusinta ja korjatut kysymykset.
 
 1.4.0: Kuusi uutta tutkimuskohdetta ja kuvapainotteiset kysymyspankit. Merkitty paikka tunnistetaan valmiiksi zoomatulla kartalla, paikansijoitus alkaa maailmankartalla. Rajat ovat vahvemmat ja tunnistuksen molemmat tulokset näkyvät.
+
+1.4.1: Uusien tutkimuskohteiden kuva näkyy heti molemmissa koordinaattivihjeissä; paikkavihjeen kartta säilyy.

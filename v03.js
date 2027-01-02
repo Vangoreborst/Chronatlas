@@ -68,8 +68,11 @@ function suggestions03(k,v,all=false){
 }
 function coordBlock03(p,a,k){
  let place=k==="place",h=place?a.hintPlace:a.hintTime,locked=place?a.foundPlace!==null:a.foundTime!==null,score=locked?(place?a.foundPlace:a.foundTime):scoreUnlock03(a,k),label=place?"Missä?":"Milloin?",value=locked?(place?correctPlace(p):correctTime(p)):value03(k),id=place?"place":"year";
+ let both=place&&!!p.art14;
+ let visual=locked?"":both?art03(p,"place")+mapClue03(p,h):place?(h<2?mapClue03(p,h):p.clue03.art>=9?art03(p,"place"):mapClue03(p,h)):art03(p,"room");
+ let note=both?"Kohteen kuvitus ja nimetön nykykartta":place?(h<2||p.clue03.art<9?"Nimetön nykykartta":"Kuviteltu maisema"):"Aikakauden kuvitus, ei arkistokuva";
  return '<section class="coord-card03"><div class="row"><h3>'+label+'</h3>'+badge(locked?"✓ "+score+" p":score+" p jäljellä",locked?"good":"gold")+'</div>'+
- (locked?'<p class="coord-confirm03">'+esc(value)+'</p>':'<div class="coord-visual03">'+(place?(h<2?mapClue03(p,h):p.clue03.art>=9?art03(p,"place"):mapClue03(p,h)):art03(p,"room"))+'</div><div class="row"><small>'+(place?(h<2||p.clue03.art<9?"Nimetön nykykartta":"Kuviteltu maisema"):"Aikakauden kuvitus, ei arkistokuva")+'</small><small>Vihje '+(h+1)+'/4</small></div>'+bar(h+1,4)+'<p class="coord-hint03">'+esc(p.clue03[k][h])+'</p>'+
+ (locked?'<p class="coord-confirm03">'+esc(value)+'</p>':'<div class="coord-visual03'+(both?" art14-hints":"")+'">'+visual+'</div><div class="row"><small>'+note+'</small><small>Vihje '+(h+1)+'/4</small></div>'+bar(h+1,4)+'<p class="coord-hint03">'+esc(p.clue03[k][h])+'</p>'+
  '<label for="'+id+'">'+(place?"Kirjoita tai valitse paikka":"Kirjoita vuosi tai valitse aikaväli")+'</label><input id="'+id+'" class="coord-input03" type="text" autocomplete="off" placeholder="'+(place?"esim. kaupunki, maa, alue":"esim. 1850–1869 tai 1862")+'" value="'+esc(value||"")+'"><div id="suggest-'+k+'" class="suggestbox03">'+suggestions03(k,value)+'</div><details class="alloptions03"><summary>Selaa kaikkia '+options03(k).length+' vaihtoehtoa</summary><div class="allchoices03">'+suggestions03(k,"",true)+'</div></details><div class="split03">'+btn("Lisävihje −20 p","u03-hint:"+k,"secondary smallbtn",h===3)+btn("Vihje ◆ 5","u03-paid:"+k,"secondary smallbtn",h===3||S.wallet<5)+'</div>')+'</section>';
 }
 unlock=function(){
