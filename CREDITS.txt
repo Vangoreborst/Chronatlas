@@ -489,3 +489,6 @@ Maailmanlaajuinen v1.3 karttataso: Natural Earth 1:10m (public domain), land, la
 
 1.4 – Uudet kohteet
 visual14-*.webp: Chronatlasille luotu tekoälyavusteinen havainnekuvitus; ei valokuvia oikeista esineistä, arkistokuvia tai dokumentteja. Kaaviot ja lippukuvat: Chronatlasin omat havainnollistukset. Lähteet: UNESCO (Pompeji, Rapa Nui, Qin-mausoleumi, México ja Xochimilco), Eiffel-tornin viralliset historiatiedot, English Heritage, Pompejin arkeologinen puisto, Metropolitan Museum of Art. Tehtäväkohtaiset lähdelinkit ovat pelissä. borders14.js: Natural Earth 1:10m, bundlatusta kartta-aineistosta yleistetyt nykyiset valtiorajat (public domain).
+
+
+CHRONATLAS 1.5 – 48 uutta kuvitusta (assets/visual15-*.webp). OpenAI-kuvageneraattorilla tuotettuja havainnekuvia; eivät arkistokuvia tai tarkkoja historiallisia rekonstruktioita. Kuvakysymysten aihekohtaiset tietolähteet näkyvät vastauksen jälkeen. Kartat käyttävät aiemmin ilmoitettua Natural Earth -aineistoa.

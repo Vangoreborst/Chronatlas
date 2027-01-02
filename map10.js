@@ -97,7 +97,7 @@ render=function(){renderBefore10();mapsVisible10()};
 document.addEventListener("toggle",e=>{if(e.target.open)mapsVisible10()},true);
 document.addEventListener("click",e=>{let t=e.target.closest('[data-a="u10-open"]');if(!t||working)return;e.preventDefault();e.stopImmediatePropagation();if(S.active?.mode==="unlock"&&S.active.foundTime!==null&&S.active.foundPlace!==null)maybeUnlock05(true)},true);
 const settingsBefore10=settings;
-settings=function(){return settingsBefore10().replace("0.9.0","1.4.1")};
+settings=function(){return settingsBefore10().replace("0.9.0","1.5.0")};
 render();
 document.addEventListener("click",e=>{
  const trigger=e.target.closest?.("[data-diagram12]");if(!trigger)return;

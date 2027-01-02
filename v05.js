@@ -161,6 +161,8 @@ function choose05(p,r){
   pick(vis,v,q=>q.type==="map");
   pick(vis,v,q=>q.anim);
   pick(fact,k,q=>q.type==="multi");pick(fact,k,q=>q.type==="order");pick(fact,k,q=>q.type==="open");pick(fact,k,q=>q.type==="number");
+  // New 1.5 destinations favour pictures while retaining four map tasks.
+  if(p.media15){while(v.length<VIS05&&v.filter(id=>by[id].image||by[id].visualOptions05).length<6){if(!pick(vis,v,q=>q.image||q.visualOptions05,true))break}}
   // Balance banks while reserving enough available candidates in each.
   while(k.length<KNOW05||v.length<VIS05){
    let did=false;
